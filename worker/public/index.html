@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sibilla — Ask the oracle. Trade the answer.</title>
+<meta name="description" content="Hyperliquid HIP-4 outcomes mirrored as Yes/No markets on Robinhood Chain, with parlays and an AI terminal that reads the odds before you sign.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Sibilla — Ask the oracle. Trade the answer.">
+<meta property="og:description" content="HIP-4 outcomes mirrored on Robinhood Chain. Yes or No, in USDG.">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="/"><img src="/assets/mark.svg" alt="">Sibilla</a>
+  <div class="chapters">
+    <a href="#markets"><i>I</i>Markets</a>
+    <a href="#mirror"><i>II</i>Mirror</a>
+    <a href="#terminal"><i>III</i>Terminal</a>
+    <a href="#settlement"><i>IV</i>Settlement</a>
+    <a href="#vault"><i>V</i>Vault</a>
+    <a href="#builders"><i>VI</i>Builders</a>
+  </div>
+  <div class="nav-right">
+    <a class="btn btn-ghost" href="/terminal.html">Terminal</a>
+    <a class="btn btn-light" href="/app.html">Open the app ↗</a>
+  </div>
+</nav>
+
+<div class="tokenbar" id="tokenbar">
+  <span class="dot"></span><b>$SIBILLA</b><span id="tb-text">launching on Pons, Robinhood Chain</span>
+  <code id="tb-ca"></code><button class="copy" id="tb-copy" hidden>Copy</button>
+</div>
+
+<!-- ============================================================ HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="mono-k"><span class="live-dot">●</span> HIP-4 mirror · Robinhood Chain</p>
+      <h1>Ask the oracle.<br>Trade the <em>answer.</em></h1>
+      <p class="sub">Sibilla mirrors Hyperliquid's HIP-4 outcomes as Yes or No in USDG, and gives you a terminal that reads every book before you sign. Told in six chapters.</p>
+      <div class="ctas">
+        <a class="btn btn-light" href="/app.html">Open the app ↗</a>
+        <a class="link-u" href="#terminal">Take the tour ↓</a>
+      </div>
+    </div>
+    <div class="glyph-box">
+      <pre class="glyph" aria-label="The Sibilla leaf drawn in Y and N characters">   <span style="color:#3A3935">¢     ¢ 0  ·  ·1         1          11   1      ·        </span>
+<span style="color:#3A3935">1   0         1    ¢                                  ·     </span>
+   <span style="color:#3A3935">¢     0   ·  ·         1 1               </span><span style="color:#1F8A5F">yyyy</span><span style="color:#2BD48F">YY</span><span style="color:#9A968E">n        </span><span style="color:#3A3935">0</span>
+        <span style="color:#3A3935">0     ·0   ·       0  ¢       </span><span style="color:#1F8A5F">yy</span><span style="color:#2BD48F">YYYYYYYYY</span><span style="color:#EDEAE3">NN      </span><span style="color:#3A3935">0  </span>
+  <span style="color:#3A3935">·                              </span><span style="color:#1F8A5F">yy</span><span style="color:#2BD48F">YYYYYYYYYYYY</span><span style="color:#EDEAE3">NNNN   </span><span style="color:#3A3935">·     </span>
+               <span style="color:#3A3935">·· 0           </span><span style="color:#1F8A5F">y</span><span style="color:#2BD48F">YYYYYYYYYYYYYYY</span><span style="color:#EDEAE3">NNNN</span><span style="color:#9A968E">n         </span>
+   <span style="color:#3A3935">0             ·   ·     </span><span style="color:#1F8A5F">y</span><span style="color:#2BD48F">YYYYYYYYYYYYYYY  </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNN   </span><span style="color:#3A3935">1 ·   1</span>
+           <span style="color:#3A3935">·             </span><span style="color:#1F8A5F">y</span><span style="color:#2BD48F">YYYYYYYYYYYYYYY</span><span style="color:#1F8A5F">y  </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNN  </span><span style="color:#3A3935">·       </span>
+    <span style="color:#3A3935">1  0               </span><span style="color:#1F8A5F">y</span><span style="color:#2BD48F">YYYYYYYYYYYYYYY</span><span style="color:#1F8A5F">y   </span><span style="color:#EDEAE3">NNNNNNN          </span>
+          <span style="color:#3A3935">0          </span><span style="color:#1F8A5F">y</span><span style="color:#2BD48F">YYYYYYYYYYYYYYYY   </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNN    </span><span style="color:#3A3935">0      </span>
+<span style="color:#3A3935">1        ¢      ·   </span><span style="color:#2BD48F">YYYYYYYYYYYYYYYY</span><span style="color:#1F8A5F">y   </span><span style="color:#EDEAE3">NNNNNNNNN           </span>
+                  <span style="color:#1F8A5F">y</span><span style="color:#2BD48F">YYYYYYYYYYYYYYYY   </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNNNN          </span><span style="color:#3A3935">1 </span>
+  <span style="color:#3A3935">¢              </span><span style="color:#2BD48F">YYYYYYYYYYYYYYYY</span><span style="color:#1F8A5F">y   </span><span style="color:#EDEAE3">NNNNNNNNNN</span><span style="color:#9A968E">n            </span>
+      <span style="color:#3A3935">00        </span><span style="color:#2BD48F">YYYYYYYYYYYYYYYY   </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNNNNNN             </span>
+ <span style="color:#3A3935">·      11     </span><span style="color:#2BD48F">YYYYYYYYYYYYYYY</span><span style="color:#1F8A5F">y  </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNNNNNNN       </span><span style="color:#3A3935">· 1    </span>
+     <span style="color:#3A3935">0        </span><span style="color:#1F8A5F">y</span><span style="color:#2BD48F">YYYYYYYYYYYYYY   </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNNNNNNN</span><span style="color:#9A968E">n     </span><span style="color:#3A3935">·  0     </span>
+<span style="color:#3A3935">01¢1      0  </span><span style="color:#1F8A5F">y</span><span style="color:#2BD48F">YYYYYYYYYYYYY</span><span style="color:#1F8A5F">y  </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNNNNNNNN</span><span style="color:#9A968E">n  </span><span style="color:#3A3935">0 0          </span>
+             <span style="color:#2BD48F">YYYYYYYYYYYY</span><span style="color:#1F8A5F">y   </span><span style="color:#EDEAE3">NNNNNNNNNNNNNN</span><span style="color:#9A968E">n                </span>
+    <span style="color:#3A3935">0       </span><span style="color:#1F8A5F">y</span><span style="color:#2BD48F">YYYYYYYYYYY   </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNNNNNNNNN</span><span style="color:#9A968E">n   </span><span style="color:#3A3935">¢       ··    </span>
+            <span style="color:#2BD48F">YYYYYYYYYY</span><span style="color:#1F8A5F">y   </span><span style="color:#EDEAE3">NNNNNNNNNNNNNNN          </span><span style="color:#3A3935">¢     ·  </span>
+      <span style="color:#3A3935">1     </span><span style="color:#2BD48F">YYYYYYYY</span><span style="color:#1F8A5F">y   </span><span style="color:#EDEAE3">NNNNNNNNNNNNNNN</span><span style="color:#9A968E">n    </span><span style="color:#3A3935">0     ¢    ¢·10 </span>
+           <span style="color:#1F8A5F">y</span><span style="color:#2BD48F">YYYYYYY   </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNNNNNNNNNN                      </span>
+ <span style="color:#3A3935">0    · 1  </span><span style="color:#2BD48F">YYYYYY</span><span style="color:#1F8A5F">y   </span><span style="color:#EDEAE3">NNNNNNNNNNNNNNN                        </span>
+         <span style="color:#3A3935">¢ </span><span style="color:#2BD48F">YYYY</span><span style="color:#1F8A5F">y   </span><span style="color:#EDEAE3">NNNNNNNNNNNNNNN    </span><span style="color:#3A3935">·  ¢  0   0   1  ¢    </span>
+           <span style="color:#2BD48F">YYY   </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNNNNNNNN</span><span style="color:#9A968E">n                            </span>
+ <span style="color:#3A3935">0         </span><span style="color:#1F8A5F">y</span><span style="color:#2BD48F">Y</span><span style="color:#1F8A5F">y </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNNNNNNN</span><span style="color:#9A968E">n       </span><span style="color:#3A3935">¢   0              ¢ 0  </span>
+    <span style="color:#3A3935">0    </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNNNNNNNNNN</span><span style="color:#9A968E">nnn           </span><span style="color:#3A3935">¢   0         0 0       </span>
+        <span style="color:#EDEAE3">NNNNN                  </span><span style="color:#3A3935">0      1             · 1     </span>
+      <span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNN</span><span style="color:#9A968E">n     </span><span style="color:#3A3935">0 1                              · 1   1  0</span>
+  <span style="color:#3A3935">0  </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">NNNN   </span><span style="color:#3A3935">·         · 01            01              0 1  </span>
+   <span style="color:#3A3935">·  </span><span style="color:#9A968E">n</span><span style="color:#EDEAE3">N        </span><span style="color:#3A3935">1              ·       · 0            ·  ·¢ </span>
+            <span style="color:#3A3935">·00  0·                                         </span></pre>
+      <p>Y = YES · N = NO · ONE PAIR = 1 USDG</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ LIVE TICKER -->
+<section class="ticker" id="live" hidden>
+  <div class="wrap" id="lp-ticker"></div>
+</section>
+
+<!-- ============================================================ I MARKETS -->
+<section class="chapter" id="markets">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <div><p class="ch-kicker">Chapter I · Markets</p><h2 class="ch-title">Yes or No, priced by Hyperliquid.</h2></div>
+      <p class="ch-lede">Back one side, or tie up to five outcomes into a parlay.</p>
+    </header>
+    <div class="cta-card reveal">
+      <p>Open the app to buy or sell Yes and No, build a parlay, or top up the vault. It runs on Robinhood Chain, in USDG.</p>
+      <a class="btn btn-light" href="/app.html">Open the app ↗</a>
+    </div>
+    <div class="ca-line reveal"><b>$SIBILLA</b> on Robinhood Chain, the project's only token: <code id="ca2">launching on Pons</code></div>
+
+    <h3 class="sec-title reveal">Three laws of the house</h3>
+    <div class="cols reveal">
+      <div class="rule"><span class="roman">01</span><h4>A pair is always a dollar</h4><p>Each Yes is minted together with a No, and one USDG is locked behind the pair. Every share is fully paid for.</p></div>
+      <div class="rule"><span class="roman">02</span><h4>The price is the forecast</h4><p>A Yes at 30¢ says the crowd sees a 30% chance. If it happens, that share is worth exactly one USDG.</p></div>
+      <div class="rule"><span class="roman">03</span><h4>You can walk away early</h4><p>Sell your shares back before the close at that moment's price, and keep what you made or take what you lost.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ II MIRROR -->
+<section class="chapter" id="mirror">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <div><p class="ch-kicker">Chapter II · The mirror</p><h2 class="ch-title">From HyperCore to your wallet.</h2></div>
+      <p class="ch-lede">Hyperliquid writes the odds. Sibilla copies them, line by line, onto Robinhood Chain.</p>
+    </header>
+    <div class="cols reveal">
+      <div class="rule"><span class="roman">01</span><h4>The original trades on Hyperliquid</h4><p>HIP-4 outcome contracts live on Hyperliquid's order books, priced between 0 and 1, on mainnet since 2 May 2026.</p></div>
+      <div class="rule"><span class="roman">02</span><h4>Each trade brings a signed price</h4><p>A signer reads the HIP-4 book and signs its mid. Your trade carries that signature onchain, and the contract checks it is less than 45 seconds old.</p></div>
+      <div class="rule"><span class="roman">03</span><h4>The ending is copied once</h4><p>When Hyperliquid settles, the same result is signed and posted. Anyone may challenge it within 24 hours before it stands.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ III TERMINAL -->
+<section class="chapter" id="terminal">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <div><p class="ch-kicker">Chapter III · Terminal tour</p><h2 class="ch-title">Inside the oracle.</h2></div>
+      <p class="ch-lede">In the browser with slash commands, or as an MCP server in Claude, Claude Code and Cursor. <a href="/terminal.html">Open the terminal</a>.</p>
+    </header>
+    <div class="tour reveal">
+      <div>
+        <div class="step on"><span class="n">01</span><span class="t">Ask</span><p>Type a question or a slash command. The terminal reads HIP-4, Sibilla and Polymarket side by side.</p></div>
+        <div class="step"><span class="n">02</span><span class="t">Draft</span><p>It drafts the trade with the live price and checks your saved rules before you see it.</p></div>
+        <div class="step"><span class="n">03</span><span class="t">Sign</span><p>You sign in your own wallet, and your keys stay with you.</p></div>
+      </div>
+      <div class="stage" aria-label="A trade, taken apart: terminal, ticket and settlement">
+        <div class="stack">
+          <div class="slab s1"><b>Settlement</b><span>result posted from HIP-4</span><span>challenge window · 24h</span><span>winning share → 1.00 USDG</span></div>
+          <div class="slab s2"><b>Ticket</b><span>BTC above target · YES</span><span>price 52¢ · spend 10 USDG</span><span class="g">19.23 shares · pays 19.23</span></div>
+          <div class="slab s3"><b>Terminal</b><span>&gt; /odds btc</span><span>sibilla 52¢ · hip-4 51¢</span><span class="g">draft ready · sign in wallet</span></div>
+        </div>
+        <span class="stage-cap">SAMPLE TRADE</span>
+      </div>
+    </div>
+    <div class="cmds reveal">
+      <div class="cmd"><code>/odds</code><span>Compare one question across Sibilla, HIP-4 and Polymarket.</span></div>
+      <div class="cmd"><code>/hedge</code><span>Find the outcome market that covers a stock token or a BTC position.</span></div>
+      <div class="cmd"><code>/alert</code><span>An agent that notes when a Yes moves ten points.</span></div>
+      <div class="cmd"><code>/remember</code><span>Save your rules; every drafted trade shows them back to you.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ IV SETTLEMENT -->
+<section class="chapter" id="settlement">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <div><p class="ch-kicker">Chapter IV · Settlement</p><h2 class="ch-title">Four steps to a payout.</h2></div>
+      <p class="ch-lede">The book closes on Hyperliquid's word.</p>
+    </header>
+    <div class="cols four reveal">
+      <div class="rule"><span class="roman">01</span><h4>The doors close</h4><p>Trading stops at the close time HIP-4 set for the outcome.</p></div>
+      <div class="rule"><span class="roman">02</span><h4>The word arrives</h4><p>Hyperliquid's result is signed and brought onchain, exactly as it settled.</p></div>
+      <div class="rule"><span class="roman">03</span><h4>One day to object</h4><p>For 24 hours anyone can challenge a wrong result once. It must then be signed and posted again.</p></div>
+      <div class="rule"><span class="roman">04</span><h4>The dollar is paid</h4><p>Each winning share pays 1 USDG from the contract that held it from the start.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ V VAULT -->
+<section class="chapter" id="vault">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <div><p class="ch-kicker">Chapter V · The vault</p><h2 class="ch-title">The other side of the table.</h2></div>
+      <p class="ch-lede">The vault takes the other side of every trade, and its scales are public.</p>
+    </header>
+    <p class="prose reveal">When you buy Yes at price <i>p</i>, you pay <i>p</i>, the vault adds the rest, and a full dollar is locked behind your share.</p>
+    <div class="formula reveal">you pay <b>p</b> + the vault adds <b>(1 − p)</b> = <b>1 USDG</b> locked</div>
+    <p class="prose reveal">Its prices stay pinned to Hyperliquid: you buy one cent above the HIP-4 mid and sell one cent below it.</p>
+    <div class="formula reveal">price = HIP-4 mid <b>± 1¢</b></div>
+    <div class="cols reveal" style="margin-top:48px">
+      <div class="rule"><span class="roman">01</span><h4>Two percent, split in half</h4><p>Every trade pays a 2% fee: 1% stays in the vault, 1% goes to the team. Both numbers are written into the contract.</p></div>
+      <div class="rule"><span class="roman">02</span><h4>Every market has a cap</h4><p>The vault takes the other side of each trade, and its net position in one market is capped at a tenth of its size.</p></div>
+      <div class="rule"><span class="roman">03</span><h4>How it is filled</h4><p id="vault-rule">Creator fees go to the team wallet first. Every week, at least 10% of them goes into the vault. Every top-up is onchain and listed in the Vault log.</p></div>
+    </div>
+    <p style="margin-top:40px" class="reveal"><a class="btn btn-ghost" href="/app.html#vault">See the vault</a></p>
+  </div>
+</section>
+
+<!-- ============================================================ VI BUILDERS -->
+<section class="chapter" id="builders">
+  <div class="wrap">
+    <header class="ch-head reveal">
+      <div><p class="ch-kicker">Chapter VI · Builders</p><h2 class="ch-title">The whole machine.</h2></div>
+      <p class="ch-lede">Written in code. Every rule is a line in the contract.</p>
+    </header>
+    <div class="cols reveal">
+      <div class="rule"><span class="roman">01</span><h4>The exchange runs on code alone</h4><p>The spread, the 45 seconds, the fee and the exposure cap are constants. The vault manager handles free liquidity only; the USDG behind your shares stays locked for you.</p></div>
+      <div class="rule"><span class="roman">02</span><h4>PriceFeed</h4><p>Holds the HIP-4 prices and results. Replacing its signer needs a two-day public notice. Its owner can freeze prices in an emergency, which pauses trading and nothing else.</p></div>
+      <div class="rule"><span class="roman">03</span><h4>Fifteen tests</h4><p>One replays 512 random histories of trades, parlays and settlements and checks that every share stays backed to the last unit.</p></div>
+    </div>
+    <div class="log reveal" style="margin-top:56px" id="addresses"></div>
+  </div>
+</section>
+
+<!-- ============================================================ STATS -->
+<section class="stats-row">
+  <div class="wrap">
+    <div class="s"><b>±1¢</b><span>from the Hyperliquid mid, every quote</span></div>
+    <div class="s"><b>45s</b><span>the life of a signed price</span></div>
+    <div class="s"><b>2–5</b><span>outcomes in one parlay</span></div>
+    <div class="s"><b>24h</b><span>to challenge a result</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ WHY / NEXT -->
+<section class="chapter">
+  <div class="wrap">
+    <h3 class="sec-title reveal">Why <em>Sibilla</em></h3>
+    <div class="cols reveal">
+      <div class="rule"><span class="roman">01</span><h4>The name</h4><p>The sibyls were the oracles of antiquity, consulted about what was coming. Sibilla is their Italian name.</p></div>
+      <div class="rule"><span class="roman">02</span><h4>The mark</h4><p>The Sibyl of Cumae wrote her prophecies on leaves. Our mark is one leaf in two halves: a Yes and a No, the pair that always makes one USDG.</p></div>
+      <div class="rule"><span class="roman">03</span><h4>The price</h4><p>A prophecy is only worth what you would pay for it. Here every forecast has a price, and every price pays out in full.</p></div>
+    </div>
+    <h3 class="sec-title reveal" style="margin-top:88px">What comes next</h3>
+    <div class="cols reveal">
+      <div class="rule"><span class="tag live">Testnet</span><h4>Markets, parlays and the vault</h4><p>HIP-4 outcomes on Robinhood Chain, traded in USDG against the vault. Mainnet follows the testnet run.</p></div>
+      <div class="rule"><span class="tag live">Testnet</span><h4>The terminal</h4><p>Odds across venues, hedges, rules, a document vault and scheduled agents, in the browser and through MCP.</p></div>
+      <div class="rule"><span class="tag">Coming</span><h4>Open the vault</h4><p>Anyone will be able to deposit and share in the vault's fees.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="colophon">Ask the oracle. Trade the answer.</p>
+    <p><b>$SIBILLA</b> on Robinhood Chain, the only token of the project: <span id="ca3">launching on Pons</span></p>
+    <p>Sibilla runs on Robinhood Chain and takes its prices from Hyperliquid's public HIP-4 markets. Every Yes and No is backed one to one by USDG.</p>
+    <div class="mono-row"><span>© 2026 SIBILLA · <a href="/app.html">APP</a> · <a href="/terminal.html">TERMINAL</a></span><span>HIP-4 → ROBINHOOD CHAIN · PAID IN USDG</span></div>
+  </div>
+</footer>
+
+<script src="/assets/bg.js" defer></script>
+<script src="/assets/glyph.js" defer></script>
+<script type="module" src="/assets/site.js"></script>
+</body>
+</html>

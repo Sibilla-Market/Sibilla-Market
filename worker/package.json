@@ -1,0 +1,18 @@
+{
+  "name": "sibilla-worker",
+  "version": "1.0.0",
+  "description": "Sibilla Worker, website and MCP server",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "viem": "^2.58.10"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  },
+  "type": "module",
+  "private": true
+}

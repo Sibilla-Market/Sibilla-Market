@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.secrets/
+*.key
+*.pem
+
+# generated
+node_modules/
+.wrangler/
+artifacts/
+cache/
+dist/
+
+# system
+.DS_Store
+Thumbs.db

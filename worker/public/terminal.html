@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sibilla — Terminal</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#0b0b0c">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="app-body">
+
+<nav class="nav solid">
+  <a class="brand" href="/"><img src="/assets/mark.svg" alt="">Sibilla</a>
+  <div class="nav-right">
+    <a class="btn btn-ghost" href="/app.html">App</a>
+    <span class="pill" id="who"><span class="dot"></span><span id="who-name">Sign in for a key</span></span>
+    <button class="btn btn-ink" id="connect">Connect wallet</button>
+  </div>
+</nav>
+
+<header class="band">
+  <div class="app-head">
+    <div>
+      <p class="band-k">● The oracle desk</p>
+      <h1>Terminal</h1>
+      <p class="sub">Read the odds, compare venues, keep your rules and run agents. Nothing here can move your money: trades open in the app for you to sign.</p>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <section class="grid-app term-grid">
+    <div class="panel term">
+      <div class="panel-h"><span>Console</span><button class="btn btn-ghost" id="clear" style="padding:5px 11px">Clear</button></div>
+      <div class="term-log" id="log" aria-live="polite"></div>
+      <form class="term-in" id="form" autocomplete="off">
+        <span class="prompt">›</span>
+        <input id="cmd" placeholder="/odds bitcoin   ·   /help for every command" spellcheck="false">
+        <button class="btn btn-mal" type="submit">Run</button>
+      </form>
+      <div class="chips" id="chips">
+        <button data-c="/markets">/markets</button>
+        <button data-c="/brief">/brief</button>
+        <button data-c="/closing 24">/closing 24</button>
+        <button data-c="/odds BTC">/odds BTC</button>
+        <button data-c="/hedge BTC">/hedge BTC</button>
+        <button data-c="/positions">/positions</button>
+        <button data-c="/rules">/rules</button>
+        <button data-c="/agents">/agents</button>
+        <button data-c="/help">/help</button>
+      </div>
+    </div>
+
+    <aside class="sticky" style="display:grid;gap:18px">
+      <div class="panel">
+        <div class="panel-h"><span>Use it in your AI</span></div>
+        <div class="panel-b">
+          <p class="small" style="margin:0 0 12px">Add Sibilla as an MCP server and ask in plain words. Your key comes from one wallet signature; it reads markets and keeps notes, and every trade stays with your wallet.</p>
+          <div id="key-none">
+            <button class="btn btn-ink full" id="get-key">Connect wallet and get my key</button>
+            <p class="small" style="margin:10px 0 0">Market tools, open to everyone: <code class="mono" id="public-url"></code></p>
+          </div>
+          <div id="key-have" hidden>
+            <label class="field" style="margin-bottom:8px"><span>Your MCP address (keep it private)</span>
+              <input id="mcp-url" readonly style="font-size:13px;font-family:var(--mono)"></label>
+            <div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn btn-mal" id="copy-url">Copy</button><button class="btn btn-ghost" id="forget-key">Revoke key</button></div>
+            <div class="tabs mini" id="client-tabs">
+              <button data-cl="claude" class="on">Claude</button><button data-cl="code">Claude Code</button><button data-cl="cursor">Cursor</button>
+            </div>
+            <div class="howto" data-howto="claude"><ol><li>Open Claude → Settings → Connectors.</li><li>Choose “Add custom connector”.</li><li>Name it Sibilla and paste your MCP address.</li></ol></div>
+            <div class="howto" data-howto="code" hidden><pre class="code" id="code-cmd"></pre></div>
+            <div class="howto" data-howto="cursor" hidden><p class="small">Add to <code>~/.cursor/mcp.json</code>:</p><pre class="code" id="cursor-json"></pre></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><span>Your agents</span><button class="btn btn-ghost" id="refresh-agents" style="padding:5px 11px">Refresh</button></div>
+        <div class="panel-b" id="agents"><div class="small">Get a key to create agents. Try <code>/alert 10</code> or <code>/daily</code>.</div></div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/assets/bg.js" defer></script>
+<script type="module" src="/assets/terminal.js"></script>
+</body>
+</html>

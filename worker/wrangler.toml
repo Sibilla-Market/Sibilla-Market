@@ -1,0 +1,49 @@
+name = "sibilla"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Run once: npx wrangler d1 create sibilla   -> paste the database_id it prints below
+[[d1_databases]]
+binding = "DB"
+database_name = "sibilla"
+database_id = "PASTE_DATABASE_ID_HERE"
+
+[vars]
+PROJECT_NAME = "Sibilla"
+TOKEN_TICKER = "SIBILLA"
+TOKEN_ADDRESS = ""
+
+# ---- Testnet (Robinhood Chain Testnet, chain id 46630) ----
+TESTNET = "1"
+CHAIN_ID = "46630"
+CHAIN_NAME = "Robinhood Chain Testnet"
+RPC_URL = "https://rpc.testnet.chain.robinhood.com"
+EXPLORER_URL = "https://explorer.testnet.chain.robinhood.com"
+USD_SYMBOL = "mUSDG"
+
+# Fill these after deploying the contracts
+FEED_ADDRESS = "0x0000000000000000000000000000000000000000"
+EXCHANGE_ADDRESS = "0x0000000000000000000000000000000000000000"
+USD_ADDRESS = "0x0000000000000000000000000000000000000000"
+DEPLOY_BLOCK = "0"
+TEAM_WALLET = ""
+VAULT_RULE = "Creator fees go to the team wallet first. Every week, at least 10% of them goes into the vault. Every top-up is onchain and listed in the Vault log."
+
+# Keeper limits
+MAX_OPEN_PER_RUN = "5"
+MAX_OPEN_MARKETS = "60"
+MIN_LEAD_SECONDS = "3600"
+MAX_STOCK_MARKETS = "8"   # stock markets open at the same time; 0 turns them off
+
+# Secrets (never in this file):
+#   npx wrangler secret put SIGNER_KEY     -> the bot wallet's private key
+#   npx wrangler secret put ADMIN_TOKEN    -> any long random password, for a manual keeper run

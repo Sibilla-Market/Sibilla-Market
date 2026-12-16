@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sibilla — App</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="theme-color" content="#0b0b0c">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="app-body">
+
+<nav class="nav solid">
+  <a class="brand" href="/"><img src="/assets/mark.svg" alt="">Sibilla</a>
+  <div class="nav-right">
+    <a class="btn btn-ghost" href="/terminal.html">Terminal</a>
+    <span class="pill" id="net-pill"><span class="dot"></span><span id="net-name">Ready to connect</span></span>
+    <span class="pill" id="bal-pill" hidden><span id="bal">0</span></span>
+    <button class="btn btn-ghost" id="faucet" hidden>Get test USDG</button>
+    <button class="btn btn-ink" id="connect">Connect wallet</button>
+  </div>
+</nav>
+
+<header class="band">
+  <div class="app-head">
+    <div>
+      <p class="band-k">● HIP-4 mirror · Robinhood Chain</p>
+      <h1 id="title">Markets</h1>
+      <p class="sub" id="title-sub">Yes or No on Hyperliquid HIP-4 outcomes, priced at the mid ± 1¢, paid in USDG.</p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button data-tab="markets" class="on">Markets</button>
+      <button data-tab="parlay">Parlay <span class="count" id="legs-count" hidden>0</span></button>
+      <button data-tab="portfolio">Portfolio</button>
+      <button data-tab="vault">Vault</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- MARKETS -->
+  <section data-view="markets" class="grid-app">
+    <div>
+      <div class="tabs mini" id="kinds" hidden>
+        <button data-kind="all" class="on">All</button>
+        <button data-kind="crypto">Crypto</button>
+        <button data-kind="stock">Stocks</button>
+      </div>
+      <div class="panel" id="stocks" hidden>
+        <div class="panel-h"><span>Your Robinhood stock tokens</span><span>read only</span></div>
+        <div class="panel-b" id="stocks-b"></div>
+      </div>
+      <div class="mkts" id="mkts"><div class="empty">Reading the books…</div></div>
+      <p class="small" style="margin-top:14px">Prices are HIP-4 mids from Hyperliquid. You buy one cent above the mid and sell one cent below it, plus a 2% fee.</p>
+    </div>
+    <aside class="panel sticky" id="trade">
+      <div class="panel-h"><span>Trade</span><span id="t-close"></span></div>
+      <div class="panel-b">
+        <div class="empty" id="t-empty" style="padding:6px 0 0">Pick a market on the left.</div>
+        <div id="t-form" hidden>
+          <p style="font-family:var(--display);font-weight:400;font-size:25px;line-height:1.15;margin:0 0 14px" id="t-q"></p>
+          <div class="seg"><button class="yes on" data-side="yes">Yes <span id="t-yes"></span></button><button class="no" data-side="no">No <span id="t-no"></span></button></div>
+          <div class="seg" style="grid-template-columns:1fr 1fr"><button data-mode="buy" class="on yes">Buy</button><button data-mode="sell">Sell</button></div>
+          <label class="field"><span id="t-amt-label">Spend (USDG)</span><input id="t-amt" inputmode="decimal" placeholder="10" value="10"></label>
+          <p class="small" id="t-src" hidden></p>
+          <div class="kv" id="t-kv"></div>
+          <button class="btn btn-mal full" id="t-go">Connect wallet</button>
+          <p class="small" style="margin-top:12px">Quotes are signed by the price signer and stay valid for 45 seconds. Your wallet asks for approval of USDG the first time.</p>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- PARLAY -->
+  <section data-view="parlay" class="grid-app" hidden>
+    <div class="panel">
+      <div class="panel-h"><span>Legs</span><span>2 to 5 outcomes, all must win</span></div>
+      <div class="panel-b" id="legs"><div class="empty">Add legs from the Markets tab with the ＋ button.</div></div>
+    </div>
+    <aside class="panel sticky">
+      <div class="panel-h"><span>Parlay ticket</span></div>
+      <div class="panel-b">
+        <label class="field"><span>Stake (USDG)</span><input id="p-stake" inputmode="decimal" value="5"></label>
+        <div class="kv" id="p-kv"></div>
+        <button class="btn btn-mal full" id="p-go" disabled>Add at least 2 legs</button>
+        <p class="small" style="margin-top:12px">Pays stake ÷ (price₁ × price₂ × …) if every leg wins. Each leg is priced at its HIP-4 mid + 1¢.</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section data-view="portfolio" hidden>
+    <div class="panel">
+      <div class="panel-h"><span>Positions</span><button class="btn btn-ghost" id="redeem-all" style="padding:6px 12px">Redeem all final</button></div>
+      <div class="panel-b" style="overflow:auto"><div id="positions"><div class="empty">Connect a wallet to see your shares.</div></div></div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-h"><span>Parlays</span></div>
+      <div class="panel-b" style="overflow:auto"><div id="parlays"><div class="empty">Your parlays will show here.</div></div></div>
+    </div>
+  </section>
+
+  <!-- VAULT -->
+  <section data-view="vault" hidden>
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><b id="v-free">—</b><span>Free liquidity</span></div>
+        <div class="stat"><b id="v-risk">—</b><span>Locked against traders</span></div>
+        <div class="stat"><b id="v-max">—</b><span>Max position per market</span></div>
+        <div class="stat"><b id="v-team">—</b><span>Team fees held onchain</span></div>
+      </div>
+      <div class="panel-b">
+        <p style="font-family:var(--display);font-weight:400;font-size:23px;line-height:1.3;margin:0 0 6px" id="v-rule"></p>
+        <p class="small">Anyone can top up the vault. Only free liquidity can ever be taken out; money locked behind traders' shares stays where it is.</p>
+        <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px">
+          <label class="field" style="margin:0;min-width:220px"><span>Top up (USDG)</span><input id="v-amt" inputmode="decimal" value="10"></label>
+          <button class="btn btn-ink" id="v-go" style="padding:14px 20px">Top up the vault</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-h"><span>Vault log</span><span>every deposit and withdrawal, read from the chain</span></div>
+      <div class="panel-b" style="overflow:auto"><div id="v-log"><div class="empty">Reading the chain…</div></div></div>
+    </div>
+  </section>
+
+  <p class="small" style="margin-top:40px">Sibilla runs on Robinhood Chain and takes its prices from Hyperliquid's public HIP-4 markets. Every Yes and No is backed one to one by USDG.</p>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/assets/bg.js" defer></script>
+<script type="module" src="/assets/app.js"></script>
+</body>
+</html>
