@@ -19,7 +19,7 @@ database_id = "PASTE_DATABASE_ID_HERE"
 
 [vars]
 PROJECT_NAME = "Sibilla"
-TOKEN_TICKER = "SIBILLA"
+TOKEN_TICKER = "SIBIL"
 TOKEN_ADDRESS = ""
 
 # ---- Testnet (Robinhood Chain Testnet, chain id 46630) ----

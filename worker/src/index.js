@@ -88,7 +88,7 @@ async function setStatus(env, marketId, status, extra = {}) {
 async function apiConfig(env) {
   return json({
     name: env.PROJECT_NAME || "Sibilla",
-    ticker: env.TOKEN_TICKER || "SIBILLA",
+    ticker: env.TOKEN_TICKER || "SIBIL",
     tokenAddress: env.TOKEN_ADDRESS || null,
     chainId: Number(env.CHAIN_ID),
     chainName: env.CHAIN_NAME || "Robinhood Chain",
